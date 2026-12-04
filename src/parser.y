@@ -32,13 +32,13 @@ void definir_variavel(const char *nome, double valor) {
     }
 
     // salva
-    strcpy(tabela[quantidade_variaveis].nome, nome);
-    tabela[quantidade_variaveis].valor = valor;
-    quantidade_variaveis++;
+    strcpy(tabela[quant_variaveis].nome, nome);
+    tabela[quant_variaveis].valor = valor;
+    quant_variaveis++;
 }
 
 int obter_variavel(const char *nome, double *valor) {
-    for (int i = 0; i < quantidade_variaveis; i++) {
+    for (int i = 0; i < quant_variaveis; i++) {
         if (strcmp(tabela[i].nome, nome) == 0) {
             *valor = tabela[i].valor;
             return 1;
@@ -70,10 +70,10 @@ programa:
 
 linha:
     '\n'
-    | espressao '\n' {
+    | expressao '\n' {
         printf("Resultado: %g\n", $1);
     }
-    | ID '=' espressao '\n' {
+    | ID '=' expressao '\n' {
         definir_variavel($1, $3);
         free($1);
     }
