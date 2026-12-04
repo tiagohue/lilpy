@@ -22,6 +22,14 @@
 
 \n { return '\n'; }
 
+">=" { return MAIOR_IGUAL; }
+"<=" { return MENOR_IGUAL; }
+"==" { return IGUAL; }
+"!=" { return DIFERENTE; }
+
+">"  { return '>'; }
+"<"  { return '<'; }
+
 "+" { return '+'; }
 "-" { return '-'; }
 "*" { return '*'; }

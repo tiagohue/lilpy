@@ -55,6 +55,12 @@ int obter_variavel(const char *nome, double *valor) {
 
 %token <numero> NUM
 %token <nome> ID
+%token MAIOR_IGUAL
+%token MENOR_IGUAL
+%token IGUAL
+%token DIFERENTE
+
+%nonassoc '>' '<' MAIOR_IGUAL MENOR_IGUAL IGUAL DIFERENTE
 
 %left '+' '-'
 %left '*' '/'
@@ -113,6 +119,24 @@ expressao:
     }
     | '(' expressao ')' {
         $$ = $2;
+    }
+    | expressao '>' expressao {
+        $$ = $1 > $3;
+    }
+    | expressao '<' expressao {
+        $$ = $1 < $3;
+    }
+    | expressao MAIOR_IGUAL expressao {
+        $$ = $1 >= $3;
+    }
+    | expressao MENOR_IGUAL expressao {
+        $$ = $1 <= $3;
+    }
+    | expressao IGUAL expressao {
+        $$ = $1 == $3;
+    }
+    | expressao DIFERENTE expressao {
+        $$ = $1 != $3;
     }
     ;
 
