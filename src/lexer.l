@@ -3,6 +3,7 @@
 %{
 #include "parser.tab.h"
 #include <stdlib.h>
+#include <string.h>
 %}
 
 %%
@@ -10,6 +11,11 @@
 [0-9]+(\.[0-9]+)? {
     yylval.numero = atof(yytext);
     return NUM;
+}
+
+[a-zA-Z_][a-zA-Z0-9_]* {
+    yylval.nome = strdup(yytext);
+    return ID;
 }
 
 [ \t]+
