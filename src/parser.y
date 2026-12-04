@@ -50,9 +50,11 @@ int obter_variavel(const char *nome, double *valor) {
 
 %union {
     double numero;
+    char *nome;
 }
 
 %token <numero> NUM
+%token <nome> ID
 
 %left '+' '-'
 %left '*' '/'
@@ -62,35 +64,56 @@ int obter_variavel(const char *nome, double *valor) {
 %%
 
 programa:
-    // vazio
-    | programa expressao '\n' {
-        printf("Resultado: %g\n", $2);
+    %empty
+    | programa linha
+    ;
+
+linha:
+    '\n'
+    | espressao '\n' {
+        printf("Resultado: %g\n", $1);
+    }
+    | ID '=' espressao '\n' {
+        definir_variavel($1, $3);
+        free($1);
     }
     ;
 
 expressao:
-      NUM {
-          $$ = $1;
-      }
+    NUM {
+        $$ = $1;
+    }
+    | ID {
+        double valor;
+
+        if(!obter_variavel($1, &valor)) {
+            fprintf(stderr, "Erro: variavel '%s' nao definida.\n", $1);
+            free($1);
+            YYERROR;
+        }
+
+        $$ = valor;
+        free($1);
+    }
     | expressao '+' expressao {
-          $$ = $1 + $3;
-      }
+        $$ = $1 + $3;
+    }
     | expressao '-' expressao {
-          $$ = $1 - $3;
-      }
+        $$ = $1 - $3;
+    }
     | expressao '*' expressao {
-          $$ = $1 * $3;
-      }
+        $$ = $1 * $3;
+    }
     | expressao '/' expressao {
-          if ($3 == 0) {
-              yyerror("Divisao por zero");
-              YYERROR;
-          }
-          $$ = $1 / $3;
-      }
+        if ($3 == 0) {
+            yyerror("Divisao por zero");
+            YYERROR;
+        }
+        $$ = $1 / $3;
+    }
     | '(' expressao ')' {
-          $$ = $2;
-      }
+        $$ = $2;
+    }
     ;
 
 %%
@@ -100,8 +123,8 @@ void yyerror(const char *s) {
 }
 
 int main(void) {
-    printf("TP III\n");
-    printf("Digite uma expressao por linha:\n");
+    printf("Linguagem TP III\n");
+    printf("Digite uma instrucao por linha:\n");
 
     return yyparse();
 }
