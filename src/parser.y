@@ -1,8 +1,51 @@
 %{
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_VARIAVEIS 100
 
 int yylex(void);
 void yyerror(const char *s);
+
+typedef struct {
+    char nome[50];
+    double valor;
+} Variavel;
+
+Variavel tabela[MAX_VARIAVEIS];
+int quant_variaveis = 0;
+
+void definir_variavel(const char *nome, double valor) {
+    // procura
+    for (int i = 0; i < quant_variaveis; i++) {
+        if (strcmp(tabela[i].nome, nome) == 0) {
+            tabela[i].valor = valor;
+            return;
+        }
+    }
+
+    // chegou no limite?
+    if(quant_variaveis >= MAX_VARIAVEIS) {
+        fprintf(stderr, "Erro: limite de variaveis atingido.\n");
+        exit(EXIT_FAILURE);
+    }
+
+    // salva
+    strcpy(tabela[quantidade_variaveis].nome, nome);
+    tabela[quantidade_variaveis].valor = valor;
+    quantidade_variaveis++;
+}
+
+int obter_variavel(const char *nome, double *valor) {
+    for (int i = 0; i < quantidade_variaveis; i++) {
+        if (strcmp(tabela[i].nome, nome) == 0) {
+            *valor = tabela[i].valor;
+            return 1;
+        }
+    }
+    return 0;
+}
 %}
 
 %union {
