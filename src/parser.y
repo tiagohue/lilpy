@@ -5,11 +5,8 @@ int yylex(void);
 void yyerror(const char *s);
 %}
 
-%define api.value.type { union YYSTYPE}
-%code requires {
-    union YYSTYPE {
-        double numero;
-    };
+%union {
+    double numero;
 }
 
 %token <numero> NUM
@@ -60,7 +57,7 @@ void yyerror(const char *s) {
 }
 
 int main(void) {
-    printf("TP3\n");
+    printf("TP III\n");
     printf("Digite uma expressao por linha:\n");
 
     return yyparse();
