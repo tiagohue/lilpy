@@ -15,6 +15,7 @@ typedef struct {
 
 Variavel tabela[MAX_VARIAVEIS];
 int quant_variaveis = 0;
+int executar_instrucao = 1;
 
 void definir_variavel(const char *nome, double valor) {
     // procura
@@ -59,6 +60,7 @@ int obter_variavel(const char *nome, double *valor) {
 %token MENOR_IGUAL
 %token IGUAL
 %token DIFERENTE
+%token IF
 
 %nonassoc '>' '<' MAIOR_IGUAL MENOR_IGUAL IGUAL DIFERENTE
 
@@ -82,6 +84,12 @@ linha:
     | ID '=' expressao '\n' {
         definir_variavel($1, $3);
         free($1);
+    }
+    | IF expressao '\n' {
+        executar_instrucao = ($2 == 1);
+    }
+    instrucao_condicional '\n' {
+        executar_instrucao = 1;
     }
     ;
 
@@ -137,6 +145,16 @@ expressao:
     }
     | expressao DIFERENTE expressao {
         $$ = $1 != $3;
+    }
+    ;
+
+instrucao_condicional:
+    ID '=' expressao {
+        if (executar_instrucao) {
+            definir_variavel($1, $3);
+        }
+
+        free($1);
     }
     ;
 

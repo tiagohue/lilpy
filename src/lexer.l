@@ -8,6 +8,8 @@
 
 %%
 
+"if" { return IF; }
+
 [0-9]+(\.[0-9]+)? {
     yylval.numero = atof(yytext);
     return NUM;
