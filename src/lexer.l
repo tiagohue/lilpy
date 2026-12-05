@@ -9,6 +9,8 @@
 %%
 
 "if" { return IF; }
+"sqrt" { return SQRT; }
+"pow"  { return POW; }
 
 [0-9]+(\.[0-9]+)? {
     yylval.numero = atof(yytext);
@@ -39,6 +41,8 @@
 "=" { return '='; }
 "(" { return '('; }
 ")" { return ')'; }
+
+"," { return ','; }
 
 . {
     printf("Caractere inválido: %s\n", yytext);

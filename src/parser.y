@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 
 #define MAX_VARIAVEIS 100
 
@@ -61,6 +62,8 @@ int obter_variavel(const char *nome, double *valor) {
 %token IGUAL
 %token DIFERENTE
 %token IF
+%token SQRT
+%token POW
 
 %nonassoc '>' '<' MAIOR_IGUAL MENOR_IGUAL IGUAL DIFERENTE
 
@@ -124,6 +127,12 @@ expressao:
             YYERROR;
         }
         $$ = $1 / $3;
+    }
+    | SQRT '(' expressao ')' {
+        $$ = sqrt($3);
+    }
+    | POW '(' expressao ',' expressao ')' {
+         $$ = pow($3, $5);
     }
     | '(' expressao ')' {
         $$ = $2;
