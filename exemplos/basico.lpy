@@ -1,0 +1,4 @@
+print "Ola, lilpy!"
+print "Soma:", 10 + 5
+print "Multiplicacao:", 4 * 3
+print "Expressao:", (2 + 3) * 4

@@ -1,0 +1,6 @@
+raiz = sqrt(25)
+potencia = pow(2, 3)
+
+print "Raiz quadrada de 25:", raiz
+print "Dois elevado a tres:", potencia
+print "Resultado combinado:", sqrt(pow(3, 2) + pow(4, 2))
