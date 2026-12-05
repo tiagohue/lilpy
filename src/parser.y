@@ -208,7 +208,7 @@ void yyerror(const char *s) {
 }
 
 int main(void) {
-    printf("Interpretador TP III\n");
+    printf("Interpretador TP III - Linguagem LILPY\n");
     printf("Digite uma instrucao por linha:\n");
 
     return yyparse();
