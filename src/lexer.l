@@ -11,6 +11,7 @@
 "if" { return IF; }
 "sqrt" { return SQRT; }
 "pow"  { return POW; }
+"print" { return PRINT; }
 
 [0-9]+(\.[0-9]+)? {
     yylval.numero = atof(yytext);
@@ -20,6 +21,11 @@
 [a-zA-Z_][a-zA-Z0-9_]* {
     yylval.nome = strdup(yytext);
     return ID;
+}
+
+\"[^\"\n]*\" {
+    yylval.texto = strndup(yytext + 1, yyleng - 2);
+    return STRING;
 }
 
 [ \t]+

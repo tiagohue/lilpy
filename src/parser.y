@@ -53,6 +53,7 @@ int obter_variavel(const char *nome, double *valor) {
 %union {
     double numero;
     char *nome;
+    char *texto;
 }
 
 %token <numero> NUM
@@ -64,6 +65,8 @@ int obter_variavel(const char *nome, double *valor) {
 %token IF
 %token SQRT
 %token POW
+%token PRINT
+%token <texto> STRING
 
 %nonassoc '>' '<' MAIOR_IGUAL MENOR_IGUAL IGUAL DIFERENTE
 
@@ -90,9 +93,35 @@ linha:
     }
     | IF expressao '\n' {
         executar_instrucao = ($2 == 1);
-    }
-    instrucao_condicional '\n' {
+    } instrucao_condicional '\n' {
         executar_instrucao = 1;
+    }
+    | PRINT argumentos '\n' {
+        printf("\n");
+    }
+    ;
+
+argumentos:
+    argumento
+    | argumentos ',' {
+        if (executar_instrucao) {
+            printf(" ");
+        }
+    } argumento
+    ;
+
+argumento:
+    STRING {
+        if (executar_instrucao) {
+            printf("%s", $1);
+        }
+
+        free($1);
+    }
+    | expressao {
+        if (executar_instrucao) {
+            printf("%g", $1);
+        }
     }
     ;
 
@@ -164,6 +193,11 @@ instrucao_condicional:
         }
 
         free($1);
+    }
+    | PRINT argumentos {
+        if (executar_instrucao) {
+            printf("\n");
+        }
     }
     ;
 
